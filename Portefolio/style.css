@@ -1,0 +1,306 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+header{
+    display: flex;
+    justify-content: space-around;
+    background-color: #042326;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+}
+header .text{
+    color: #fff;
+    font-size: 1.5em;
+    position: sticky;
+}
+header nav ul{
+    display:flex;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 10px;
+}
+header nav ul li{
+    list-style: none;
+}
+header nav ul li a{
+    text-decoration: none;
+    text-transform: uppercase;
+    color: #fff;
+}
+header nav ul li a:hover{
+    background-color: #fff;
+    color: #042326;
+    font-weight: bold;
+    border-radius: 20px;
+    transform: scale(1.1);
+}
+
+#propos{
+    padding: 10%;
+    background-color: #042326;
+    display: flex;
+    justify-content: space-around;
+    height: 94vh;
+    overflow: hidden;
+}
+#propos .text-propos{
+    font-size: 1.1em;
+    padding: 20px;
+}
+#propos .text-propos h2{
+    /* text-align: center; */
+    color: #fff;
+    padding: 10px;
+}
+#propos .text-propos p{
+    padding: 10px;
+    color: #fff;
+}
+
+#propos .profil{
+    margin: 20px;
+    border: 2px solid #fff;
+    border-radius: 20%;
+    background:url(image/image.png);
+    background-position:top ;
+    background-size: cover;
+    width: 20%;
+    /* height: 20vh; */
+    /* padding: 15px; */
+}
+/* #propos .profil:hover{
+    transform: scaleX(-1);
+
+} */
+
+#home{
+    padding: 10%;
+    background-color: #0A3A40;
+    display: flex;
+    justify-content: space-around;
+    height: 94vh;
+    overflow: hidden;
+}
+#home .text-home{
+    font-size: 1.1em;
+    padding: 20px;
+}
+#home .text-home h2{
+    /* text-align: center; */
+    color: #fff;
+    padding: 10px;
+}
+#home .text-home p{
+    padding: 10px;
+    color: #fff;
+}
+#home .profil-home{
+    margin: 20px;
+    border: 2px solid #fff;
+    border-radius: 10%;
+    background:url(image/image.png);
+    background-position:top ;
+    background-size: cover;
+    width: 20%;
+    /* height: 20vh; */
+    /* padding: 15px; */
+}
+#home .text-home .btn-home{
+    display: flex;
+    justify-content: center;
+    gap:15px
+}
+#home .text-home .btn-home button{
+    border: none;
+    color: #0A3A40;
+    background-color: #fff;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 10px;
+}
+#competence {
+    background-color: #0A3A40;
+    text-align: center;
+    height: 80vh;
+    overflow: hidden;
+}
+#competence h2{
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    padding: 35px;
+}
+#competence .bloc{
+    display: grid;
+    grid-template-columns:repeat(3,2fr);
+    gap: 30px;
+    padding: 15px;
+    margin: 10px;
+    overflow: hidden;
+}
+
+#competence .bloc .bloc1,.bloc2,.bloc3,.bloc4,.bloc5,.bloc6{
+    background-color: #fff;
+    /* height: 5vh; */
+    border-radius: 15px;
+}
+#competence .bloc .bloc1:hover,.bloc2:hover,.bloc3:hover,.bloc4:hover,.bloc5:hover,.bloc6:hover{
+    transform: scale(1.1);
+
+}
+#competence .bloc h2{
+    color: #000;
+    text-transform: none;
+}
+#competence article img{
+    width: 30%;
+    padding: 10px;
+}
+.projtes{
+    display: flex;
+    /* justify-content: space-around; */
+    padding: 45px;
+    background-color: #042326;
+    height: 70vh;
+    width: 100%;
+    overflow: hidden;
+}
+#projet h2{
+    text-align: center;
+    background-color: #042326;
+    padding: 2%;
+    color: #fff;
+    font-size: 2.5rem;
+}
+.projtes  img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.projtes .demo{
+    background-color: #042326;
+    margin: 20px;
+    overflow: hidden;
+    width: 60%;
+    height: 75%;
+    color: #fff;
+    border-radius: 15px;
+    /* margin-top: 10%; */
+}
+
+.projtes .demo .desc{
+    transform: translateY(300px);
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    transition: 0.5s;
+    color: #000;
+    /* height: 25vh; */
+}
+.projtes .demo .desc p{
+    padding: 20px;
+}
+.projtes .demo .desc a{
+    text-decoration: none;
+    color: #fff;
+    background-color: #042326;
+    padding:  5px;
+    margin-top: 4%;
+}
+.projtes .demo:hover .desc{
+    transform: translateY(-120px);
+}
+.projtes .demo:hover img{
+    transform: translateY(-120px);
+
+}
+#contact{
+    background-color: #0A3A40;
+    height: 80vh;
+    padding: 10%;
+    overflow: hidden;
+}
+#contact fieldset{
+    margin: 0 auto;
+    width: 50%;
+}
+#contact fieldset legend{
+    text-transform: uppercase;
+    color: #fff;
+}
+#contact fieldset form{
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    padding: 15px;
+    overflow: hidden;
+}
+#contact fieldset form input,textarea,label{
+    width: 50%;
+    margin: 0 auto;
+    padding: 10px;
+}
+#contact fieldset form textarea{
+    height: 20vh;
+}
+#contact fieldset form button{
+    width: 40%;
+    padding: 10px;
+    margin: 15px;
+    color: #fff;
+    font-weight: bold;
+    background-color: #042326;
+    border: none;
+    border-radius: 20px;
+}
+#contact fieldset form button:hover{
+    color: #042326;
+    background-color: #fff;
+    border: none;
+    border-radius: 20px;
+    transform: scale(1.2);
+}
+footer{
+    background-color: #042326;
+    color: #fff;
+    /* height: 5vh; */
+    text-align: center;
+    padding: 5%;
+    overflow: hidden;
+}
+
+@media screen and (max-width: 600px) {
+    body{
+        font-size: 16px;
+    }
+    header{
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        /* position: sticky; */
+        z-index: 1;
+    }
+    header nav ul{
+        display: flex;
+        flex-direction:column ;
+    }
+    #home{
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        padding-top: 40%;
+    }
+    #home .profil-home{
+        width: 20%;
+        height: 20%;
+        position: absolute;
+        top: -2%;
+        left: 2%;
+    }
+}
