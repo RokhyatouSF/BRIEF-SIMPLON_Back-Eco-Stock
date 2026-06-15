@@ -1,0 +1,9 @@
+
+.my-background-image{
+    background: url(images/banner-head-accueil.jpg);
+    background-position: center;
+    background-size: cover;
+    background-blend-mode: multiply;
+    background-color: rgba(129, 67, 23, 0.726);
+    height: 70vh;
+}

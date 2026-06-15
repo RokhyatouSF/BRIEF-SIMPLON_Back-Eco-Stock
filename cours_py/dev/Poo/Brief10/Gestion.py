@@ -1,6 +1,7 @@
 from Data_base import DataBase
 import csv
 from groupe import Groupes
+from datetime import datetime,date
 
 class GestionDuService:
     def __init__(self):
@@ -77,44 +78,118 @@ class GestionDuService:
     
 
     def reservation(self):
-        """ permet de faire une reservation """
+        """Permet de faire une réservation sécurisée"""
+
         cursor = self.connection.cursor(dictionary=True)
+
+        #
         self.listeClient.liste_client()
-        client= int(input("ID du client : "))
-        motif_resrver = input("MOTIF DE RESERVATION : ")
-        Date = input("DATE DU RESERVATION (ex: 2026-02-28)")
-        cursor.execute("SELECT id_creneaux, heureDebut_creneaux, heureFin FROM creneaux")
+
+        try:
+            client = int(input("ID du client : "))
+        except ValueError:
+            print("ID invalide.")
+            return
+
+        cursor.execute("SELECT id_client FROM Clients WHERE id_client = %s", (client,))
+        if not cursor.fetchone():
+            print("Client introuvable.")
+            return
+
+        
+        motif_reserver = input("Motif de réservation : ").strip()
+
+       
+        Date = input("Date de réservation (YYYY-MM-DD) : ").strip()
+
+        try:
+            date_reservation = datetime.strptime(Date, "%Y-%m-%d").date()
+        except ValueError:
+            print("Format invalide. Utilisez YYYY-MM-DD.")
+            return
+
+        if date_reservation < date.today():
+            print("Impossible de réserver pour une date passée.")
+            return
+
+        cursor.execute("""
+            SELECT id_creneaux, heureDebut_creneaux, heureFin 
+            FROM creneaux
+        """)
         creneaux = cursor.fetchall()
 
-        print("\n===== LISTE DES CRENEAUX =====")
+        print("\nListe des créneaux :")
         for c in creneaux:
             print(f"ID: {c['id_creneaux']} | {c['heureDebut_creneaux']} → {c['heureFin']}")
 
-        id_creneaux = int(input("\nChoisir ID Créneau : "))
-
-        cursor.execute(""" 
-                         SELECT * FROM reservation
-                        WHERE id_creneaux = %s
-                        AND date_reservation = %s
-                        AND statut = 'reserve'""",(id_creneaux,Date))
         
-        exist = cursor.fetchone()
-
-        if exist:
-            print("Reservation rejete!\n Cause: Ce creneaux a ete deja pris")
+        try:
+            choix = int(input("Nombre de créneaux (1 à 3) : "))
+        except ValueError:
+            print("Choix invalide.")
             return
 
-        cursor.execute(""" 
-                        insert into reservation(type_reservation,date_reservation,id_client,id_creneaux,statut) 
-                       values(%s,%s,%s,%s,'reserve')""",(motif_resrver, Date,client,id_creneaux))
-        self.connection.commit()
-        print("Reservation reussi !")
-        cursor.close()
+        if not 1 <= choix <= 3:
+            print("Nombre incorrect.")
+            return
+
+        donnes_creneaux = []
+
+        for i in range(choix):
+            try:
+                id_creneaux = int(input(f"Choisir ID Créneau {i+1} : "))
+            except ValueError:
+                print("ID invalide.")
+                return
+
+            cursor.execute(
+                "SELECT id_creneaux FROM creneaux WHERE id_creneaux = %s",
+                (id_creneaux,)
+            )
+            if not cursor.fetchone():
+                print(f"Créneau {id_creneaux} inexistant.")
+                return
+
+            if id_creneaux in [d[3] for d in donnes_creneaux]:
+                print("erreur ! , Créneau choisi deux fois.")
+                return
+
+            cursor.execute("""
+                SELECT 1 FROM reservation
+                WHERE id_creneaux = %s
+                AND date_reservation = %s
+                AND statut = 'reserve'
+            """, (id_creneaux, Date))
+
+            if cursor.fetchone():
+                print(f"Créneau {id_creneaux} déjà réservé pour cette date.")
+                return
+
+            donnes_creneaux.append(
+                (motif_reserver, Date, client, id_creneaux)
+            )
+
+        try:
+            cursor.executemany("""
+                INSERT INTO reservation
+                (type_reservation, date_reservation, id_client, id_creneaux, statut)
+                VALUES (%s, %s, %s, %s, 'reserve')
+            """, donnes_creneaux)
+
+            self.connection.commit()
+            print("Réservation réussie.")
+
+        except Exception as e:
+            self.connection.rollback()
+            print(f"Erreur lors de l'insertion : {e}")
+
+        finally:
+            cursor.close()
 
 
     def annuler_reservation(self):
+        """ Fonction pour annuler une reservation  """
         cursor = self.connection.cursor(dictionary=True)
-
         question = input("VOULEZ-VOUS ANNULER UNE RESERVATION (oui/non) : ").lower()
 
         if question == 'oui':
@@ -158,16 +233,18 @@ class GestionDuService:
             if not existe:
                 print("ID invalide ou réservation déjà annulée.")
                 return
+            
+            try:
+                cursor.execute("""
+                    UPDATE reservation
+                    SET statut = 'annule'
+                    WHERE id_reservation = %s
+                """, (choix,))
 
-            cursor.execute("""
-                UPDATE reservation
-                SET statut = 'annule'
-                WHERE id_reservation = %s
-            """, (choix,))
-
-            self.connection.commit()
-
-            print(" Réservation annulée avec succès.")
+                self.connection.commit()
+                print(" Réservation annulée avec succès.")
+            except Exception as e:
+                    print(f"Attention vous avez fait une petite erreur{e}")
 
         else:
             print("Annulation annulée.")
@@ -175,7 +252,41 @@ class GestionDuService:
         cursor.close()
 
 
+    def supprime_reservation_annule(self):
+        """ pour supprimer une reservation annulee du table """
+        cursor = self.connection.cursor(dictionary=True)
+        cursor.execute(""" select * from reservation where statut = 'annule' """)
+        resultat = cursor.fetchall()
+
+        if not resultat:
+            print("Aucune reservation n'a ete annulee!")
+            return
+        
+
+        print("\n" + "="*90)
+        print(f"{'ID':^5} | {'Motif':^15} | {'Date':^15} | {'Client':^10} | {'Creneau':^10} | {'Statut':^10}")
+        print("="*90)
+
+        for row in resultat:
+            print(f"{row['id_reservation']:^5} | "
+                f"{row['type_reservation']:^15} | "
+                f"{str(row['date_reservation']):^15} | "
+                f"{row['id_client']:^10} | "
+                f"{row['id_creneaux']:^10} | "
+                f"{row['statut']:^10}")
+    
+        choix = int(input("ID du reservation a supprimer : "))
+        try:
+            cursor.execute(""" delete from reservation where id_reservation =%s """,(choix,))
+            self.connection.commit()
+            print("Suppression avec succes !")
+        except Exception as e:
+            print(f"OUps {e}")
+            cursor.close()
+
+
     def exporter_csv(self):
+        """ pour exporter la liste des creneaux occupe par un representant """
         cursor = self.connection.cursor(dictionary=True)
 
         cursor.execute("""
@@ -190,7 +301,7 @@ class GestionDuService:
             JOIN creneaux c ON r.id_creneaux = c.id_creneaux
             JOIN Clients g ON r.id_client = g.id_client
             WHERE r.statut = 'reserve'
-            ORDER BY c.heureDebut_creneaux;
+            ORDER BY r.date_reservation;
         """)
 
         resultats = cursor.fetchall()

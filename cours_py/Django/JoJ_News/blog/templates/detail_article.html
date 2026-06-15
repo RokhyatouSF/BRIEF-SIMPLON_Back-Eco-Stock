@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{article.categorie}}</h1>
+<h2>{{article.titre}}</h2>
+<p>{{article.contenu}}</p>
+<a href="{% url 'Liste_article' %}">Retour</a>
+<hr>
+{% for comme in comments %}
+<table >
+    <tr>
+        <th>Auteur</th>
+        <th>Message</th>
+        <th>date</th>
+    </tr>
+    <tr>
+        <td>{{comme.username}}</td>
+        <td>{{comme.message}}</td>
+        <td>{{comme.date_commentaire}}</td>
+    </tr>
+</table>
+<hr>
+
+{% endfor %}
+<form method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+
+    <button type="submit">Publier</button>
+</form>
+{% endblock  %}

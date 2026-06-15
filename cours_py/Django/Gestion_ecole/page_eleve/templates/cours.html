@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <ul>
+        {% for element in listCours %}
+            <li>{{element}}</li>
+        {% endfor %}
+    </ul>
+{% endblock  %}

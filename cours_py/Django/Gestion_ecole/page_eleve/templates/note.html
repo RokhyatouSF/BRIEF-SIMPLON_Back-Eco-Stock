@@ -1,0 +1,7 @@
+{% block content %}
+    <ul>
+        {% for element in listnote %}
+            <li>{{element.matiere}} : {{element.note}}</li>
+        {% endfor %}
+    </ul>
+{% endblock  %}

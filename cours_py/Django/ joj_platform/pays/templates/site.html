@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static%}
+
+{% block title %}
+Accueil
+{% endblock  %}
+
+{% block content %}
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <div class="container-fluid bg-light">
+        <div class="my-background-image">
+                <div class="text-center">
+                <h1 class="h2-lg">Decouvrez la <span>Cuisine <br> Senegalaise</span></h1>
+                <p>Explorez les saveurs authentiques du Senegal. Du Thieboudienne aux <br> alloco,apprenez les secrets de la cuisine Senegalaise avec nos chefs <br> experts.</p>
+                </div>
+                <div class="container">
+                    <img src="image/image.png" alt="" class="img-fluid rounded float-end ">
+                </div>
+        </div>
+        
+        <div class="container">
+                <div class="row m-3 p-5">
+                    <div class="col bg-white shadow p-3 m-2">
+                        <div class="text-center">
+                        <span>100+</span>
+                        <p>Restaurants Partenaires</p>
+                        </div>
+                    </div>
+                    <div class="col bg-white shadow p-3 m-2">
+                    <div class="text-center">
+                        <span>100+</span>
+                        <p>Restaurants Partenaires</p>
+                        </div>
+                    </div>
+                    <div class="col bg-white shadow p-3 m-2">
+                        <div class="text-center">
+                        <span>100+</span>
+                        <p>Restaurants Partenaires</p>
+                        </div>
+                    </div>
+                    <div class="col bg-white shadow p-3 m-2">
+                    <div class="text-center ">
+                        <span class="text-orange-800">100+</span>
+                        <p>Restaurants Partenaires</p>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        
+            <div class="h-45 p-5  bg-white text-center shadow-sm">
+                <h1>Nos Services</h1>
+                <p>Decouvrez nos Services de qualite pour tous vos besoins culinaires</p>
+                <div class="container">
+                    <div class="row">
+                    <div class="col bg-white m-2 shadow">
+                        <h2>Trouver un restaurant</h2>
+                        <p>Commandez vos plats preferes et faites-vous <br> livrer rapidement a domicile.</p>
+                        <a href="#">Trouver maintenant</a>
+                    </div>
+                    <div class="col bg-white m-2 shadow">
+                        <h2>Trouver un restaurant</h2>
+                        <p>Commandez vos plats preferes et faites-vous <br> livrer rapidement a domicile.</p>
+                        <a href="#">Trouver maintenant</a>
+                    </div>
+                    <div class="col bg-white m-2 shadow">
+                        <h2>Trouver un restaurant</h2>
+                        <p>Commandez vos plats preferes et faites-vous <br> livrer rapidement a domicile.</p>
+                        <a href="#">Trouver maintenant</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="embed-responsive embed-responsive-16by9 m-5 bg-danger">
+            <h2 class="p-2">Trouver les restaurants les plus proches de vous?</h2>
+            <iframe class="embed-responsive-item w-100" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d77421.71549300716!2d-17.507024604497133!3d14.711103830508687!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec172f5b3c5bb71%3A0xb17c17d92d5db21f!2sDakar!5e1!3m2!1sen!2ssn!4v1767481386061!5m2!1sen!2ssn" height="300"></iframe>
+        </div>
+    </div>
+
+{% endblock  %}
+{% comment %} 
+{% block extra_js %}
+
+{% endblock  %} {% endcomment %}
