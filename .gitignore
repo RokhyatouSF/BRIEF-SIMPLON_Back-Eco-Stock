@@ -1,1 +1,24 @@
+# Environnements virtuels
 venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+*.log
+db.sqlite3
+media/
+staticfiles/
+
+# Variables locales et secrets
+.env
+.env.local
+
+# Editeurs et systeme
+.vscode/
+.idea/
+.DS_Store

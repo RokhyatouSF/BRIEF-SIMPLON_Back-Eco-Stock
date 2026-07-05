@@ -51,13 +51,27 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. Appliquer les migrations:
+3. Configurer les variables d'environnement locales:
+
+```bash
+cp .env.example .env
+```
+
+Le fichier `.env` ne doit pas etre envoye sur GitHub. Pour l'instant, le projet lit les variables depuis l'environnement systeme. Vous pouvez les exporter dans votre terminal:
+
+```bash
+export DJANGO_SECRET_KEY="change-this-secret-key"
+export DJANGO_DEBUG=True
+export DJANGO_ALLOWED_HOSTS="127.0.0.1,localhost"
+```
+
+4. Appliquer les migrations:
 
 ```bash
 python manage.py migrate
 ```
 
-4. Lancer le serveur:
+5. Lancer le serveur:
 
 ```bash
 python manage.py runserver
@@ -133,5 +147,5 @@ python manage.py test
 ## Notes importantes
 
 - `DEBUG=True` est adapte au developpement local, mais doit etre desactive en production.
-- La cle `SECRET_KEY` ne doit pas rester directement dans le code pour un deploiement public.
+- La cle `SECRET_KEY` doit venir de la variable d'environnement `DJANGO_SECRET_KEY` pour un deploiement public.
 - SQLite convient pour tester et apprendre Django; pour une production, il vaut mieux configurer une base comme PostgreSQL.
