@@ -1,39 +1,45 @@
-# Eco-Stock
+# Eco-Stock 
 
-Eco-Stock est une API Django REST Framework pour gerer des entrepots et les produits qui y sont stockes. Le projet permet de creer, consulter, modifier et supprimer des entrepots, puis de rattacher des produits a ces entrepots avec une quantite, une date d'expiration et un statut.
+Eco-Stock est une **API REST** construite avec **Django et Django REST Framework** pour gérer efficacement les entrepôts et les produits qui y sont stockés. Le projet permet de créer, consulter, modifier et supprimer des entrepôts, puis d'attacher des produits à ces entrepôts avec une quantité, une date d'expiration et un statut.
 
-## Fonctionnalites
+##  Fonctionnalités
 
-- Gestion des entrepots: nom, localisation et capacite.
-- Gestion des produits: nom, quantite, date d'expiration et statut.
-- Liaison entre un produit et son entrepot.
-- Interface d'administration Django pour gerer les donnees.
-- API REST browsable via Django REST Framework.
+- **Gestion des entrepôts**: nom, localisation et capacité
+- **Gestion des produits**: nom, quantité, date d'expiration et statut
+- **Liaison produit-entrepôt**: Association flexible entre produits et entrepôts
+- **Admin Django**: Interface complète pour gérer les données
+- **API REST Browsable**: Via Django REST Framework avec interface web intuitive
 
-## Technologies
+##  Technologies
 
-- Python 3.12
-- Django 6.0.6
-- Django REST Framework 3.17.1
-- SQLite pour la base de donnees locale
+| Technologie | Version |
+|---|---|
+| Python | 3.12 |
+| Django | 6.0.6 |
+| Django REST Framework | 3.17.1 |
+| Base de données | SQLite |
 
-## Structure du projet
+##  Structure du projet
 
-```text
+```
 Eco-Stock/
 ├── apps/
-│   ├── admin.py          # Configuration de l'administration Django
-│   ├── models.py         # Modeles Warehouse et Product
-│   ├── serializers.py    # Transformation des modeles en JSON
-│   ├── urls.py           # Routes API de l'application
-│   └── views.py          # ViewSets CRUD de l'API
+│   ├── admin.py              # Configuration de l'administration Django
+│   ├── models.py             # Modèles Warehouse et Product
+│   ├── serializers.py        # Sérialisation des modèles en JSON
+│   ├── urls.py               # Routes API de l'application
+│   ├── views.py              # ViewSets CRUD de l'API
+│   ├── tests.py              # Tests unitaires
+│   └── migrations/           # Historique des migrations de base de données
 ├── config/
-│   ├── settings.py       # Configuration globale Django
-│   └── urls.py           # Routes principales du projet
-├── manage.py             # Commandes Django
-├── db.sqlite3            # Base SQLite locale
-├── requirements.txt      # Dependances Python
-└── README.md
+│   ├── settings.py           # Configuration globale Django
+│   ├── urls.py               # Routes principales du projet
+│   ├── asgi.py               # Configuration ASGI
+│   └── wsgi.py               # Configuration WSGI
+├── manage.py                 # Commandes Django
+├── db.sqlite3                # Base SQLite locale
+├── requirements.txt          # Dépendances Python
+└── README.md                 # Ce fichier
 ```
 
 ## Installation
@@ -71,13 +77,13 @@ export DJANGO_ALLOWED_HOSTS="127.0.0.1,localhost"
 python manage.py migrate
 ```
 
-5. Lancer le serveur:
+### 5. Lancer le serveur de développement
 
 ```bash
 python manage.py runserver
 ```
 
-Le projet sera disponible sur `http://127.0.0.1:8000/`.
+Le projet sera disponible sur **`http://127.0.0.1:8000/`**
 
 ## Endpoints API
 
