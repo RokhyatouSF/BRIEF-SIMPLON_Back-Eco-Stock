@@ -2,38 +2,45 @@ from django.db import models
 
 
 class Warehouse(models.Model):
-    """Lieu de stockage physique utilise pour ranger des produits."""
+    """
+    Modèle représentant un entrepôt physique (lieu de stockage).
+    """
 
-    nom = models.CharField(max_length=100)
-    location = models.CharField(max_length=255)
-    capacite = models.PositiveIntegerField()
+    nom = models.CharField(max_length=100, help_text="Nom de l'entrepôt")
+    localisation = models.CharField(max_length=255, help_text="Localisation de l'entrepôt")
+    capacite = models.PositiveIntegerField(help_text="Capacité maximale de stockage de l'entrepôt")
 
     def __str__(self):
         return self.nom
 
 
 class Product(models.Model):
-    """Produit stocke dans un entrepot avec sa quantite et son etat."""
+    """
+    Modèle représentant une denrée alimentaire stockée dans un entrepôt.
+    """
 
-    STATUS_CHOICES = [
+    CHOIX_ETAT = [
         ("disponible", "Disponible"),
-        ("reserve", "Reserve"),
-        ("perime", "Perime"),
+        ("reserve", "Réservé"),
+        ("perime", "Périmé"),
     ]
 
-    warehouse_id = models.ForeignKey(
+    # Relation 1-N : Un produit appartient à un entrepôt (Warehouse)
+    warehouse = models.ForeignKey(
         Warehouse,
         on_delete=models.CASCADE,
-        related_name="products"
+        related_name="products",
+        help_text="Lieu de stockage ou se trouve le produit"
     )
 
-    nom = models.CharField(max_length=100)
-    quantity = models.PositiveIntegerField()
-    expiration_date = models.DateField()
-    status = models.CharField(
+    nom = models.CharField(max_length=100, help_text="Nom de la denrée alimentaire")
+    quantite = models.PositiveIntegerField(help_text="Quantité en stock")
+    date_expiration = models.DateField(help_text="Date limite de consommation / expiration")
+    etat = models.CharField(
         max_length=20,
-        choices=STATUS_CHOICES,
-        default="disponible"
+        choices=CHOIX_ETAT,
+        default="disponible",
+        help_text="État actuel du produit (disponible, réservé, périmé)"
     )
 
     def __str__(self):

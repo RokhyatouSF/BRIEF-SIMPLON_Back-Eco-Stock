@@ -4,17 +4,21 @@ from .models import Product, Warehouse
 
 @admin.register(Warehouse)
 class WarehouseAdmin(admin.ModelAdmin):
-    """Configuration d'affichage des entrepots dans l'administration Django."""
+    """
+    Configuration de l'interface d'administration Django pour les entrepôts.
+    """
 
-    list_display = ("id", "nom", "location", "capacite")
-    search_fields = ("nom", "location")
-    list_filter = ("location",)
+    list_display = ("id", "nom", "localisation", "capacite")
+    search_fields = ("nom", "localisation")
+    list_filter = ("localisation",)
 
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    """Configuration d'affichage des produits dans l'administration Django."""
+    """
+    Configuration de l'interface d'administration Django pour les produits.
+    """
 
-    list_display = ("id", "nom", "quantity", "status", "expiration_date", "warehouse_id")
+    list_display = ("id", "nom", "quantite", "etat", "date_expiration", "warehouse")
     search_fields = ("nom",)
-    list_filter = ("status", "expiration_date", "warehouse_id")
+    list_filter = ("etat", "date_expiration", "warehouse")
