@@ -1,12 +1,12 @@
 # Eco-Stock 
 
-Eco-Stock est une **API REST** construite avec **Django et Django REST Framework** pour gérer efficacement les entrepôts et les produits qui y sont stockés. Le projet permet de créer, consulter, modifier et supprimer des entrepôts, puis d'attacher des produits à ces entrepôts avec une quantité, une date d'expiration et un statut.
+Eco-Stock est une **API REST** construite avec **Django et Django REST Framework** pour gérer efficacement les magasins et les produits qui y sont stockés. Le projet permet de créer, consulter, modifier et supprimer des magasins, puis d'attacher des produits à ces magasins avec une quantité, une date d'expiration et un statut.
 
 ##  Fonctionnalités
 
-- **Gestion des entrepôts**: nom, localisation et capacité
+- **Gestion des magasins**: nom, localisation et capacité
 - **Gestion des produits**: nom, quantité, date d'expiration et statut
-- **Liaison produit-entrepôt**: Association flexible entre produits et entrepôts
+- **Liaison produit-magasin**: Association flexible entre produits et magasins
 - **Admin Django**: Interface complète pour gérer les données
 - **API REST Browsable**: Via Django REST Framework avec interface web intuitive
 
@@ -89,11 +89,11 @@ Le projet sera disponible sur **`http://127.0.0.1:8000/`**
 
 | Methode | URL | Description |
 | --- | --- | --- |
-| GET | `/warehouse/` | Liste tous les entrepots |
-| POST | `/warehouse/` | Cree un entrepot |
-| GET | `/warehouse/{id}/` | Affiche un entrepot |
-| PUT/PATCH | `/warehouse/{id}/` | Modifie un entrepot |
-| DELETE | `/warehouse/{id}/` | Supprime un entrepot |
+| GET | `/warehouse/` | Liste tous les magasins |
+| POST | `/warehouse/` | Cree un magasin |
+| GET | `/warehouse/{id}/` | Affiche un magasin |
+| PUT/PATCH | `/warehouse/{id}/` | Modifie un magasin |
+| DELETE | `/warehouse/{id}/` | Supprime un magasin |
 | GET | `/products/` | Liste tous les produits |
 | POST | `/products/` | Cree un produit |
 | GET | `/products/{id}/` | Affiche un produit |
@@ -102,11 +102,11 @@ Le projet sera disponible sur **`http://127.0.0.1:8000/`**
 
 ## Exemples de donnees
 
-Creation d'un entrepot:
+Creation d'un magasin:
 
 ```json
 {
-  "nom": "Entrepot Dakar",
+  "nom": "Magasin Dakar",
   "location": "Dakar",
   "capacite": 500
 }
