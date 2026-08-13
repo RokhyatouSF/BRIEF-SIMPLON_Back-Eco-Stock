@@ -10,7 +10,7 @@ from .serializers import ProductsSerializer, WarehouseSerializer
 
 class WarehouseViewSet(ModelViewSet):
     """
-    API CRUD pour consulter, créer, modifier et supprimer les entrepôts.
+    API CRUD pour consulter, créer, modifier et supprimer les magasins.
     Seuls les utilisateurs authentifiés peuvent modifier (créer/éditer/supprimer).
     """
 
@@ -21,23 +21,33 @@ class WarehouseViewSet(ModelViewSet):
     @action(detail=True, methods=['get'])
     def audit(self, request, pk=None):
         """
-        Action personnalisée permettant d'auditer un entrepôt spécifique.
+        Action personnalisée permettant d'auditer un magasin spécifique.
         Retourne le nombre total de produits distincts et la quantité physique globale.
         URL: GET /api/warehouses/{id}/audit/
         """
         warehouse = self.get_object()
         products = warehouse.products.all()
         return Response({
-            "entrepot_id": warehouse.id,
-            "entrepot_nom": warehouse.nom,
+            "magasin_id": warehouse.id,
+            "magasin_nom": warehouse.nom,
             "total_produits": products.count(),
             "quantite_totale": sum(product.quantite for product in products),
+            "produits": [
+                {
+                    "id": product.id,
+                    "nom": product.nom,
+                    "quantite": product.quantite,
+                    "etat": product.actual_etat,
+                    "date_expiration": product.date_expiration.isoformat() if product.date_expiration else None
+                }
+                for product in products
+            ]
         })
 
 
 class ProductViewSet(ModelViewSet):
     """
-    API CRUD pour gérer les produits associés aux entrepôts.
+    API CRUD pour gérer les produits associés aux magasins.
     Seuls les utilisateurs authentifiés peuvent modifier le stock.
     """
 
@@ -53,6 +63,11 @@ class ProductViewSet(ModelViewSet):
         URL: POST /api/products/{id}/vendre/
         """
         product = self.get_object()
+        if product.actual_etat == "perime":
+            return Response(
+                {"message": "Impossible de vendre un produit périmé"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
         if product.quantite <= 0:
             return Response(
                 {"message": "Stock insuffisant"},
@@ -69,18 +84,11 @@ class ProductViewSet(ModelViewSet):
     @action(detail=True, methods=['post'])
     def move(self, request, pk=None):
         """
-        Action personnalisée pour transférer un produit d'un entrepôt à un autre.
-        Le transfert est impossible si le produit est périmé (statut ou date dépassée).
+        Action personnalisée pour transférer un produit d'un magasin à un autre.
+        Le transfert est possible même si le produit est périmé.
         URL: POST /api/products/{id}/move/
         """
         product = self.get_object()
-
-        # Vérification dynamique de la péremption (par statut ou par date système)
-        if product.etat == "perime" or product.date_expiration < date.today():
-            return Response(
-                {"message": "Impossible de transférer un produit périmé"},
-                status=status.HTTP_400_BAD_REQUEST
-            )
 
         warehouse_id = request.data.get("warehouse_id")
         if not warehouse_id:
@@ -93,16 +101,16 @@ class ProductViewSet(ModelViewSet):
             target_warehouse = Warehouse.objects.get(pk=warehouse_id)
         except Warehouse.DoesNotExist:
             return Response(
-                {"message": "Entrepôt cible introuvable"},
+                {"message": "Magasin cible introuvable"},
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        # Transfert de l'entrepôt
+        # Transfert du magasin
         product.warehouse = target_warehouse
         product.save(update_fields=['warehouse'])
 
         return Response({
             "message": "Produit transféré avec succès",
             "produit_id": product.id,
-            "nouveau_entrepot_id": target_warehouse.id,
+            "nouveau_magasin_id": target_warehouse.id,
         })

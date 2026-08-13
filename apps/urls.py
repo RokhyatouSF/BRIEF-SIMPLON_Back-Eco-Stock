@@ -4,7 +4,7 @@ from .views import ProductViewSet, WarehouseViewSet
 router = DefaultRouter()
 
 # Le routeur genere automatiquement les endpoints REST:
-# /warehouse/ pour les entrepots et /products/ pour les produits.
+# /warehouse/ pour les magasins et /products/ pour les produits.
 router.register('api/warehouses', WarehouseViewSet)
 router.register('api/products', ProductViewSet)
 
