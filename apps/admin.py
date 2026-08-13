@@ -5,7 +5,7 @@ from .models import Product, Warehouse
 @admin.register(Warehouse)
 class WarehouseAdmin(admin.ModelAdmin):
     """
-    Configuration de l'interface d'administration Django pour les entrepôts.
+    Configuration de l'interface d'administration Django pour les magasins.
     """
 
     list_display = ("id", "nom", "localisation", "capacite")
